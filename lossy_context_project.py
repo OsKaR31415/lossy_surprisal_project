@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.26.0"
-app = marimo.App()
+app = marimo.App(width="full")
 
 
 @app.cell
@@ -15,8 +15,6 @@ def _():
 def _():
     import subprocess
 
-    return (subprocess,)
-
 
 @app.cell
 def _():
@@ -28,7 +26,7 @@ def _():
     import pandas as pd
     import os.path
 
-    return go, np, os, pd
+    return go, np
 
 
 @app.cell(hide_code=True)
@@ -176,19 +174,14 @@ def _(mo):
 
 
 @app.cell
-def _(os, pd, subprocess):
-    if not os.path.isfile("structural_cost_control.csv"):
-        #! wget -O structural_cost_control.csv -q https://api.nakala.fr/data/10.34847/nkl.7c467lyv/62073c6fe97d38ba2b568ea1a67272649b77f97a
-        subprocess.call(['wget', '-O', 'structural_cost_control.csv', '-q', 'https://api.nakala.fr/data/10.34847/nkl.7c467lyv/62073c6fe97d38ba2b568ea1a67272649b77f97a'])
-    if not os.path.isfile("structural_cost_critical.csv"):
-        #! wget -O structural_cost_critical.csv -q https://api.nakala.fr/data/10.34847/nkl.7c467lyv/1dac5f365b582be4b8c8a676a05e31bf7a65d461
-        subprocess.call(['wget', '-O', 'structural_cost_critical.csv', '-q', 'https://api.nakala.fr/data/10.34847/nkl.7c467lyv/1dac5f365b582be4b8c8a676a05e31bf7a65d461'])
-
-
-    df_control = pd.read_csv("structural_cost_control.csv")
-    df_critical = pd.read_csv("structural_cost_critical.csv")
-    print(df_control)
-    return (df_control,)
+def _(mo):
+    _df = mo.sql(
+        f"""
+        df_control = pd.read_csv("data/structural_cost/structural_cost_control.csv")
+        df_critical = pd.read_csv("data/structural_cost/structural_cost_critical.csv")
+        print(df_control)
+        """
+    )
 
 
 @app.cell
