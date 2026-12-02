@@ -21,5 +21,3 @@ Then, run the project with `marimo run lossy_context_project.py`
 ```
 
 
-coucou
-
