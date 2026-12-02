@@ -13,7 +13,7 @@ Then, run the project with `marimo run lossy_context_project.py`
 ├── lossy_context_project.ipynb             legacy jupyter notebook
 ├── lossy_context_project.py                marimo notebook
 ├── README.md                               
-└── src                                     
+└── data
     ├── natural_stories                     NaturalStories github repository
     └── structural_cost                     StructuralCost files
         ├── structural_cost_control.csv     
