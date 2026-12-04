@@ -134,16 +134,33 @@ def _(df_ns_all_stories):
 
 
 @app.cell
-def _(df_ns_sentences, surp):
+def _(df_ns_all_stories, df_ns_sentences, mo, surp):
+    from alive_progress import alive_bar
 
     #ctx = "Bob threw the old trash".split()
     #print(surp.full_surprisal(ctx, "out"), surp.lossy_surprisal(ctx, "out", lam=2))
 
+    # MAX_SENT_LEN = df_ns_sentences.sentences.apply(len).max()
+    # full_surp = np.empty((len(df_ns_sentences), MAX_SENT_LEN))
 
-    for sentence in df_ns_sentences.sentences:
-        for length in range(1, len(sentence)):
-            ctx = sentence[:length]
-            print(surp.full_surprisal(ctx, "out"))
+    full_surp_mat = [[] for _ in range(len(df_ns_all_stories))]
+
+    def full_surp_at(sentence: list[str], position: int) -> float:
+        result = surp.full_surprisal(sentence[:position],
+                                     sentence[position])
+        #print(round(result, 3), end=", ")
+        return result
+
+
+    NB_STEPS = int(df_ns_sentences.sentences.apply(len).sum())
+
+    with mo.status.progress_bar(total=NB_STEPS) as progress:
+        for idx, sentence in enumerate(df_ns_sentences.sentences):
+            for position in range(1, len(sentence)):
+                full_surp_mat[idx].append(full_surp_at(sentence, position))
+                progress.update()
+
+    print(full_surp_mat)
 
 
     return
